@@ -410,13 +410,21 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
 .step-pill {
   flex: 1;
   text-align: center;
-  padding: 6px 10px;
+  padding: 8px 10px;
   border-radius: 8px;
   font-size: 0.78rem;
   font-weight: 700;
   background: var(--bg-alt);
   color: var(--muted);
   border: 1px solid var(--line);
+  cursor: pointer;
+  transition: all 0.15s;
+}
+.step-pill:hover {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border-color: var(--teal);
+  transform: none;
 }
 .step-pill.active {
   background: var(--teal-soft);
@@ -945,8 +953,8 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
       app.innerHTML =
         '<section class="panel login-wrap">' +
           '<div class="step-pills">' +
-            '<span class="step-pill active">1. Account &amp; Role</span>' +
-            '<span class="step-pill">2. Email OTP</span>' +
+            '<button type="button" class="step-pill active" data-step="pw">1. Account &amp; Role</button>' +
+            '<button type="button" class="step-pill" data-step="otp">2. Email OTP</button>' +
           '</div>' +
           '<h2>Sign in to Terna Social Hub</h2>' +
           '<p class="meta" style="margin:4px 0 10px">Demo mode: enter any email and password to continue.</p>' +
@@ -1003,12 +1011,26 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
       document.getElementById("go").onclick = submitPw;
       document.getElementById("em").onkeydown = function (ev) { if (ev.key === "Enter") submitPw(); };
       document.getElementById("pw").onkeydown = function (ev) { if (ev.key === "Enter") submitPw(); };
+      app.querySelectorAll("[data-step]").forEach(function (b) {
+        b.onclick = function () {
+          var target = b.getAttribute("data-step");
+          if (target === "otp") {
+            var typedEmail = document.getElementById("em").value.trim();
+            S.email = typedEmail || S.email || "demo@ternaengg.ac.in";
+            S.role = document.getElementById("rl").value;
+            if (!S.otp) S.otp = String(Math.floor(100000 + Math.random() * 900000));
+            S.step = "otp";
+            toast("Switched to Email OTP for " + S.email);
+            login();
+          }
+        };
+      });
     } else {
       app.innerHTML =
         '<section class="panel login-wrap">' +
           '<div class="step-pills">' +
-            '<span class="step-pill">1. Account &amp; Role</span>' +
-            '<span class="step-pill active">2. Email OTP</span>' +
+            '<button type="button" class="step-pill" data-step="pw">1. Account &amp; Role</button>' +
+            '<button type="button" class="step-pill active" data-step="otp">2. Email OTP</button>' +
           '</div>' +
           '<h2>Verify 6-digit OTP</h2>' +
           '<p class="meta">We sent a verification code to <b>' + esc(S.email) + '</b>.</p>' +
@@ -1051,6 +1073,14 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
         login();
       };
       document.getElementById("bk").onclick = function () { S.step = "pw"; login(); };
+      app.querySelectorAll("[data-step]").forEach(function (b) {
+        b.onclick = function () {
+          if (b.getAttribute("data-step") === "pw") {
+            S.step = "pw";
+            login();
+          }
+        };
+      });
     }
   }
 
