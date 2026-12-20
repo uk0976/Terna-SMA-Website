@@ -13,6 +13,9 @@
   --teal: #278575;
   --teal-dark: #216f62;
   --teal-soft: rgba(39, 133, 117, 0.10);
+  --orange: #eb7d24;
+  --orange-dark: #cf6816;
+  --orange-soft: rgba(235, 125, 36, 0.12);
   --navy: #051145;
   --navy-light: #0d1d63;
   --bg: #ecf0f2;
@@ -28,10 +31,17 @@
   --bad-soft: rgba(179, 38, 30, 0.10);
   --warn: #a15c00;
   --warn-soft: rgba(161, 92, 0, 0.10);
-  --gold: #f2a900;
+  --gold: #eb7d24;
   --radius: 12px;
   --shadow: 0 4px 20px rgba(5, 17, 69, 0.07);
   --shadow-lg: 0 10px 30px rgba(5, 17, 69, 0.11);
+}
+
+:root[data-theme="orange"] {
+  --teal: #eb7d24;
+  --teal-dark: #cf6816;
+  --teal-soft: rgba(235, 125, 36, 0.12);
+  --gold: #278575;
 }
 
 :root[data-theme="dark"] {
@@ -79,7 +89,7 @@ a:hover { text-decoration: underline; }
   background: var(--navy);
   color: #e2e8f0;
   font-size: 0.8rem;
-  border-bottom: 2px solid var(--teal);
+  border-bottom: 3px solid var(--orange);
 }
 .utility-inner {
   max-width: 1140px;
@@ -100,17 +110,60 @@ a:hover { text-decoration: underline; }
 .utility-bar a { color: #e2e8f0; font-weight: 500; transition: color 0.15s; }
 .utility-bar a:hover { color: #7ce2d0; text-decoration: none; }
 .utility-sep { opacity: 0.35; }
-.theme-toggle {
-  background: rgba(255, 255, 255, 0.12);
-  color: #fff;
+.theme-switcher {
+  display: inline-flex;
+  background: rgba(255, 255, 255, 0.10);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 6px;
-  padding: 3px 10px;
-  font-size: 0.76rem;
+  border-radius: 7px;
+  padding: 2px;
+  gap: 2px;
+}
+.theme-toggle {
+  background: transparent;
+  color: #cbd5e1;
+  border: 0;
+  border-radius: 5px;
+  padding: 3px 9px;
+  font-size: 0.74rem;
   font-weight: 600;
   cursor: pointer;
 }
-.theme-toggle:hover { background: rgba(255, 255, 255, 0.22); transform: none; }
+.theme-toggle:hover { background: rgba(255, 255, 255, 0.16); color: #fff; transform: none; }
+.theme-toggle.active { background: var(--orange); color: #fff; }
+.otp-choice {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 4px;
+}
+.otp-opt {
+  flex: 1;
+  min-width: 150px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 11px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--bg-alt);
+  cursor: pointer;
+  font-size: 0.85rem;
+  font-weight: 600;
+  margin: 0;
+}
+.otp-opt input { width: auto; margin: 0; accent-color: var(--teal); }
+.btn-switch {
+  background: var(--orange-soft);
+  color: var(--orange-dark);
+  border: 1px solid var(--orange);
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+.btn-switch:hover { background: var(--orange); color: #fff; transform: none; }
+:root[data-theme="dark"] .btn-switch { color: #ffb377; }
 
 /* --- Terna Main Header --- */
 .site-header {
@@ -706,7 +759,11 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
     <div class="utility-right">
       <a href="https://ternaengg.ac.in/" target="_blank" rel="noopener">ternaengg.ac.in</a>
       <span class="utility-sep">|</span>
-      <button type="button" class="theme-toggle" id="themeBtn" aria-label="Toggle color theme">Dark mode</button>
+      <div class="theme-switcher" role="group" aria-label="Color theme">
+        <button type="button" class="theme-toggle active" data-theme-set="light">Teal</button>
+        <button type="button" class="theme-toggle" data-theme-set="orange">Orange</button>
+        <button type="button" class="theme-toggle" data-theme-set="dark">Dark</button>
+      </div>
     </div>
   </div>
 </div>
@@ -817,6 +874,7 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
     user: null,
     step: "pw",
     otp: null,
+    otpMode: "email",
     email: "",
     role: "Client",
     view: "",
@@ -840,13 +898,17 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
     toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2800);
   }
 
-  // Theme toggle
-  var themeBtn = document.getElementById("themeBtn");
-  themeBtn.onclick = function () {
-    var dark = document.documentElement.getAttribute("data-theme") === "dark";
-    document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
-    themeBtn.textContent = dark ? "Dark mode" : "Light mode";
-  };
+  // Theme switcher (Teal / Orange / Dark)
+  document.querySelectorAll("[data-theme-set]").forEach(function (btn) {
+    btn.onclick = function () {
+      var t = btn.getAttribute("data-theme-set");
+      document.documentElement.setAttribute("data-theme", t);
+      document.querySelectorAll("[data-theme-set]").forEach(function (b) {
+        b.classList.toggle("active", b === btn);
+      });
+      toast("Theme switched to " + btn.textContent + ".");
+    };
+  });
 
   // Newsletter demo form
   document.getElementById("subForm").onsubmit = function (e) {
@@ -897,11 +959,23 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
             '<option value="Client"' + (S.role === "Client" ? " selected" : "") + '>Client (handler and approver)</option>' +
             '<option value="Team"' + (S.role === "Team" ? " selected" : "") + '>College team (enhancer)</option>' +
           '</select>' +
+          '<label>Verification method</label>' +
+          '<div class="otp-choice">' +
+            '<label class="otp-opt"><input type="radio" name="otpMode" value="email"' + (S.otpMode === "email" ? " checked" : "") + '> Email OTP (6-digit)</label>' +
+            '<label class="otp-opt"><input type="radio" name="otpMode" value="instant"' + (S.otpMode === "instant" ? " checked" : "") + '> Quick Demo (Skip OTP)</label>' +
+          '</div>' +
           '<div class="actions">' +
-            '<button id="go" style="width:100%">Send 6-digit OTP to email</button>' +
+            '<button id="go" style="width:100%">' + (S.otpMode === "email" ? "Send 6-digit OTP to email" : "Sign in directly (Demo)") + '</button>' +
           '</div>' +
           '<p id="err" class="meta" style="color:var(--bad);margin-top:8px" role="alert"></p>' +
         '</section>';
+
+      document.querySelectorAll('input[name="otpMode"]').forEach(function (r) {
+        r.onchange = function () {
+          S.otpMode = r.value;
+          document.getElementById("go").textContent = S.otpMode === "email" ? "Send 6-digit OTP to email" : "Sign in directly (Demo)";
+        };
+      });
 
       function submitPw() {
         var e = document.getElementById("em").value.trim();
@@ -912,12 +986,22 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
         }
         S.email = e;
         S.role = document.getElementById("rl").value;
+        if (S.otpMode === "instant") {
+          S.user = S.email;
+          S.view = S.role === "Team" ? "queue" : "mine";
+          S.filter = "all";
+          S.search = "";
+          toast("Signed in as " + (S.role === "Team" ? "College Team" : "Client"));
+          home();
+          return;
+        }
         S.otp = String(Math.floor(100000 + Math.random() * 900000));
         S.step = "otp";
         toast("6-digit OTP generated for " + e);
         login();
       }
       document.getElementById("go").onclick = submitPw;
+      document.getElementById("em").onkeydown = function (ev) { if (ev.key === "Enter") submitPw(); };
       document.getElementById("pw").onkeydown = function (ev) { if (ev.key === "Enter") submitPw(); };
     } else {
       app.innerHTML =
@@ -992,6 +1076,7 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
       '<div class="user-pill">' +
         '<span class="user-role">' + (team ? "Team" : "Client") + '</span>' +
         '<span>' + esc(S.user) + '</span>' +
+        '<button type="button" class="btn-switch" id="swRole">Switch to ' + (team ? "Client" : "Team") + '</button>' +
         '<button type="button" class="btn-signout" id="out">Sign out</button>' +
       '</div>';
 
@@ -1003,6 +1088,15 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
         home();
       };
     });
+    document.getElementById("swRole").onclick = function () {
+      S.role = team ? "Client" : "Team";
+      S.view = S.role === "Team" ? "queue" : "mine";
+      S.ask = null;
+      S.filter = "all";
+      S.search = "";
+      toast("Switched to " + (S.role === "Team" ? "College Team" : "Client") + " view.");
+      home();
+    };
     document.getElementById("out").onclick = function () {
       S.user = null;
       S.step = "pw";
@@ -1309,7 +1403,13 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
       '</div>';
 
     container.querySelectorAll("[data-f]").forEach(function (btn) {
-      btn.onclick = function () { S.filter = btn.getAttribute("data-f"); onUpdate(); };
+      btn.onclick = function () {
+        S.filter = btn.getAttribute("data-f");
+        container.querySelectorAll("[data-f]").forEach(function (b) {
+          b.classList.toggle("on", b === btn);
+        });
+        onUpdate();
+      };
     });
     var qInput = document.getElementById("qInput");
     qInput.oninput = function () { S.search = qInput.value; onUpdate(); };
@@ -1319,8 +1419,7 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
     var v = document.getElementById("v");
     v.innerHTML = '<section class="panel"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px"><h2 style="margin:0">My posts</h2><button type="button" class="sm" id="quickNew">+ Send content</button></div><div id="tb"></div><div id="l"></div></section>';
     document.getElementById("quickNew").onclick = function () { S.view = "new"; home(); };
-    function draw() {
-      renderToolbar(document.getElementById("tb"), [["all", "All active"], ["wait", "Awaiting approval"], ["team", "With team"]], draw);
+    function drawList() {
       renderList(document.getElementById("l"), function (i) {
         if (i.st === "Published") return false;
         if (S.filter === "wait") return i.st === "Awaiting approval";
@@ -1328,14 +1427,14 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
         return true;
       }, "client", "Nothing in progress. Use “Send content” to start.");
     }
-    draw();
+    renderToolbar(document.getElementById("tb"), [["all", "All active"], ["wait", "Awaiting approval"], ["team", "With team"]], drawList);
+    drawList();
   }
 
   function vQueue() {
     var v = document.getElementById("v");
     v.innerHTML = '<section class="panel"><h2>Waiting for enhancement</h2><div id="tb"></div><div id="l"></div></section>';
-    function draw() {
-      renderToolbar(document.getElementById("tb"), [["all", "All queue"], ["sent", "New / Changes requested"], ["enh", "Ready to send"]], draw);
+    function drawList() {
       renderList(document.getElementById("l"), function (i) {
         var inQ = i.st === "Sent" || i.st === "Changes requested" || i.st === "Enhanced";
         if (!inQ) return false;
@@ -1344,7 +1443,8 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
         return true;
       }, "team", "The enhancement queue is empty.");
     }
-    draw();
+    renderToolbar(document.getElementById("tb"), [["all", "All queue"], ["sent", "New / Changes requested"], ["enh", "Ready to send"]], drawList);
+    drawList();
   }
 
   function vDone() {
