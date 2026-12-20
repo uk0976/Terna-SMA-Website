@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Terna Social Hub – Terna Engineering College, Nerul</title>
+<meta name="description" content="Demo of a social media content workflow between a client and Terna Engineering College's enhancement team.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Montserrat:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root {
+  --teal: #278575;
+  --teal-dark: #216f62;
+  --teal-soft: rgba(39, 133, 117, 0.10);
+  --navy: #051145;
+  --navy-light: #0d1d63;
+  --bg: #ecf0f2;
+  --bg-alt: #f6f6f6;
+  --surface: #ffffff;
+  --ink: #303030;
+  --ink-strong: #111827;
+  --muted: #5a6577;
+  --line: #dbe2e8;
+  --ok: #1b7f4b;
+  --ok-soft: rgba(27, 127, 75, 0.10);
+  --bad: #b3261e;
+  --bad-soft: rgba(179, 38, 30, 0.10);
+  --warn: #a15c00;
+  --warn-soft: rgba(161, 92, 0, 0.10);
+  --gold: #f2a900;
+  --radius: 12px;
+  --shadow: 0 4px 20px rgba(5, 17, 69, 0.07);
+  --shadow-lg: 0 10px 30px rgba(5, 17, 69, 0.11);
+}
+
+:root[data-theme="dark"] {
+  --bg: #0b1120;
+  --bg-alt: #11192e;
+  --surface: #151f38;
+  --ink: #e2e8f0;
+  --ink-strong: #f8fafc;
+  --muted: #94a3b8;
+  --line: #263354;
+  --teal-soft: rgba(39, 133, 117, 0.20);
+  --ok-soft: rgba(76, 195, 138, 0.16);
+  --bad-soft: rgba(255, 138, 128, 0.16);
+  --warn-soft: rgba(240, 179, 90, 0.16);
+  --ok: #4cc38a;
+  --bad: #ff8a80;
+  --warn: #f0b35a;
+  --shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+  --shadow-lg: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--bg);
+  color: var(--ink);
+  font: 400 15px/1.6 "DM Sans", system-ui, -apple-system, sans-serif;
+}
+
+h1, h2, h3, h4 {
+  font-family: "Montserrat", system-ui, sans-serif;
+  color: var(--ink-strong);
+  margin: 0;
+}
+
+a { color: var(--teal); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+/* --- Terna Top Utility Bar --- */
+.utility-bar {
+  background: var(--navy);
+  color: #e2e8f0;
+  font-size: 0.8rem;
+  border-bottom: 2px solid var(--teal);
+}
+.utility-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 7px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.utility-left, .utility-right {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.utility-bar a { color: #e2e8f0; font-weight: 500; transition: color 0.15s; }
+.utility-bar a:hover { color: #7ce2d0; text-decoration: none; }
+.utility-sep { opacity: 0.35; }
+.theme-toggle {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 6px;
+  padding: 3px 10px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.theme-toggle:hover { background: rgba(255, 255, 255, 0.22); transform: none; }
+
+/* --- Terna Main Header --- */
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  box-shadow: 0 2px 12px rgba(5, 17, 69, 0.06);
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+.header-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 12px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.brand-logo {
+  height: 50px;
+  width: auto;
+  object-fit: contain;
+  border-radius: 6px;
+  background: #fff;
+  padding: 2px 6px;
+}
+.brand-text h1 {
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
+  color: var(--navy);
+}
+:root[data-theme="dark"] .brand-text h1 { color: #ffffff; }
+.brand-text small {
+  display: block;
+  font-size: 0.78rem;
+  color: var(--teal);
+  font-weight: 600;
+}
+
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.nav-tab {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid transparent;
+  border-radius: 8px;
+  padding: 8px 14px;
+  font: 600 0.88rem "DM Sans", sans-serif;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  transition: all 0.15s;
+}
+.nav-tab:hover { background: var(--teal-soft); color: var(--teal-dark); transform: none; }
+:root[data-theme="dark"] .nav-tab:hover { color: #7ce2d0; }
+.nav-tab[aria-current="page"] {
+  background: var(--teal);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(39, 133, 117, 0.28);
+}
+.badge-count {
+  background: rgba(255, 255, 255, 0.24);
+  color: inherit;
+  font-size: 0.74rem;
+  font-weight: 700;
+  padding: 1px 7px;
+  border-radius: 99px;
+}
+.nav-tab:not([aria-current="page"]) .badge-count {
+  background: var(--teal-soft);
+  color: var(--teal);
+}
+
+.user-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  padding: 5px 6px 5px 12px;
+  border-radius: 99px;
+  font-size: 0.82rem;
+}
+.user-role {
+  background: var(--navy);
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 2px 8px;
+  border-radius: 99px;
+}
+.btn-signout {
+  background: transparent;
+  color: var(--bad);
+  border: 1px solid var(--line);
+  padding: 4px 10px;
+  border-radius: 99px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.btn-signout:hover { background: var(--bad-soft); transform: none; }
+
+/* --- Main Content --- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 24px 20px 56px;
+}
+
+.panel {
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  margin-bottom: 18px;
+  box-shadow: var(--shadow);
+}
+.panel h2 {
+  font-size: 1.12rem;
+  margin-bottom: 12px;
+}
+
+.hero-banner {
+  background: linear-gradient(125deg, var(--navy) 0%, var(--teal) 100%);
+  color: #fff;
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 20px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.hero-banner h2 {
+  color: #fff;
+  font-size: 1.35rem;
+  margin-bottom: 4px;
+}
+.hero-banner p {
+  margin: 0;
+  opacity: 0.92;
+  font-size: 0.95rem;
+}
+.hero-stats {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+.stat-box {
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 10px;
+  padding: 8px 14px;
+  text-align: center;
+  min-width: 90px;
+}
+.stat-box strong {
+  display: block;
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.2rem;
+  line-height: 1.2;
+}
+.stat-box span { font-size: 0.75rem; opacity: 0.9; }
+
+/* --- Forms & Buttons --- */
+label {
+  display: block;
+  font-weight: 600;
+  font-size: 0.88rem;
+  margin: 12px 0 5px;
+  color: var(--ink-strong);
+}
+input[type=text], input[type=email], input[type=password], select, textarea {
+  width: 100%;
+  font: inherit;
+  color: var(--ink);
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 12px;
+  transition: border-color 0.15s, box-shadow 0.15s;
+}
+input:focus, select:focus, textarea:focus {
+  outline: none;
+  border-color: var(--teal);
+  box-shadow: 0 0 0 3px var(--teal-soft);
+}
+textarea { min-height: 88px; resize: vertical; }
+
+button {
+  font: 600 0.9rem "DM Sans", sans-serif;
+  border: 0;
+  border-radius: 8px;
+  padding: 10px 18px;
+  background: var(--teal);
+  color: #fff;
+  cursor: pointer;
+  transition: background 0.15s, transform 0.12s, box-shadow 0.15s;
+}
+button:hover { background: var(--teal-dark); transform: translateY(-1px); }
+button.alt {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+button.alt:hover { background: var(--bg-alt); }
+button.ok { background: var(--ok); }
+button.ok:hover { background: #15663b; }
+button.bad { background: var(--bad); }
+button.bad:hover { background: #921d16; }
+button.navy { background: var(--navy); }
+button.navy:hover { background: var(--navy-light); }
+button.sm { padding: 6px 12px; font-size: 0.82rem; }
+:focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+/* --- Login Card --- */
+.login-wrap {
+  max-width: 460px;
+  margin: 26px auto;
+}
+.step-pills {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 16px;
+}
+.step-pill {
+  flex: 1;
+  text-align: center;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: var(--bg-alt);
+  color: var(--muted);
+  border: 1px solid var(--line);
+}
+.step-pill.active {
+  background: var(--teal-soft);
+  color: var(--teal);
+  border-color: var(--teal);
+}
+
+/* --- Grid & Account Selector --- */
+.grid {
+  display: grid;
+  grid-template-columns: 1.6fr 1fr;
+  gap: 18px;
+  align-items: start;
+}
+@media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+
+.acct-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 8px;
+}
+.acct {
+  display: grid;
+  grid-template-columns: auto auto 1fr;
+  gap: 6px 10px;
+  align-items: center;
+  padding: 10px 0;
+  border-top: 1px solid var(--line);
+}
+.acct:first-of-type { border-top: 0; }
+.acct label { margin: 0; cursor: pointer; display: flex; align-items: center; gap: 6px; }
+.acct input[type=text] {
+  grid-column: 2 / 4;
+  font-size: 0.8rem;
+  padding: 6px 9px;
+}
+.pl {
+  width: 30px;
+  height: 30px;
+  border-radius: 8px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-weight: 700;
+  font-size: 0.82rem;
+  flex-shrink: 0;
+}
+
+/* --- Upload Dropzone --- */
+.dropzone {
+  border: 2px dashed var(--line);
+  border-radius: 10px;
+  padding: 18px;
+  text-align: center;
+  background: var(--bg-alt);
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+.dropzone:hover, .dropzone.drag {
+  border-color: var(--teal);
+  background: var(--teal-soft);
+}
+.dropzone input[type=file] { display: none; }
+.preview-box {
+  margin-top: 12px;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+}
+.preview-box img, .preview-box video {
+  max-width: 220px;
+  max-height: 150px;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  object-fit: cover;
+}
+
+/* --- Toolbar / Filters --- */
+.toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 14px;
+}
+.filter-pills {
+  display: flex;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.filter-pill {
+  background: var(--bg-alt);
+  color: var(--muted);
+  border: 1px solid var(--line);
+  padding: 5px 12px;
+  border-radius: 99px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.filter-pill.on {
+  background: var(--navy);
+  color: #fff;
+  border-color: var(--navy);
+}
+.search-input {
+  max-width: 240px;
+  padding: 7px 12px !important;
+  font-size: 0.85rem !important;
+}
+
+/* --- Post Cards --- */
+.item {
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 18px;
+  margin-bottom: 14px;
+  background: var(--surface);
+  transition: box-shadow 0.15s;
+}
+.item:hover { box-shadow: var(--shadow); }
+.item-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.item-title {
+  font-family: "Montserrat", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 99px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+}
+.c-wait { color: var(--warn); background: var(--warn-soft); border-color: var(--warn); }
+.c-ok { color: var(--ok); background: var(--ok-soft); border-color: var(--ok); }
+.c-bad { color: var(--bad); background: var(--bad-soft); border-color: var(--bad); }
+.c-teal { color: var(--teal); background: var(--teal-soft); border-color: var(--teal); }
+
+.track { display: flex; gap: 5px; margin: 12px 0 4px; }
+.track span { flex: 1; height: 6px; border-radius: 3px; background: var(--line); }
+.track span.on { background: var(--teal); }
+.tlab {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.73rem;
+  color: var(--muted);
+  margin-bottom: 12px;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 10px;
+}
+@media (max-width: 640px) { .compare-grid { grid-template-columns: 1fr; } }
+
+.note {
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--teal);
+  border-radius: 8px;
+  padding: 11px 13px;
+  font-size: 0.9rem;
+  margin-top: 8px;
+}
+.note.warn { border-left-color: var(--bad); background: var(--bad-soft); }
+.note-label {
+  display: block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  margin-bottom: 4px;
+}
+
+.imgs { display: flex; gap: 12px; flex-wrap: wrap; margin: 10px 0; }
+.imgs figure { margin: 0; }
+.imgs img, .imgs video {
+  width: 170px;
+  height: 115px;
+  object-fit: cover;
+  border-radius: 8px;
+  border: 1px solid var(--line);
+  display: block;
+}
+.imgs figcaption { font-size: 0.76rem; color: var(--muted); margin-top: 3px; font-weight: 600; }
+
+.plat-badges { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 10px; align-items: center; }
+.plat-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  padding: 3px 9px;
+  border-radius: 6px;
+  background: var(--bg-alt);
+  border: 1px solid var(--line);
+}
+.plat-dot { width: 8px; height: 8px; border-radius: 50%; display: inline-block; }
+
+.meta { color: var(--muted); font-size: 0.84rem; }
+.actions { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; align-items: center; }
+.empty { color: var(--muted); padding: 24px 12px; text-align: center; }
+
+/* --- Terna-style Footer --- */
+.newsletter-strip {
+  background: var(--teal);
+  color: #fff;
+  padding: 18px 20px;
+}
+.newsletter-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.newsletter-inner h3 { color: #fff; font-size: 1.05rem; margin-bottom: 2px; }
+.newsletter-inner p { margin: 0; font-size: 0.85rem; opacity: 0.92; }
+.newsletter-form {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.newsletter-form input {
+  width: 240px;
+  background: #fff;
+  color: #303030;
+  border: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+}
+.newsletter-form button {
+  background: var(--navy);
+  color: #fff;
+}
+.newsletter-form button:hover { background: var(--navy-light); }
+
+.site-footer {
+  background: var(--navy);
+  color: #cbd5e1;
+  font-size: 0.86rem;
+}
+.footer-grid {
+  max-width: 1140px;
+  margin: 0 auto;
+  padding: 34px 20px 26px;
+  display: grid;
+  grid-template-columns: 1.4fr 1fr 1fr;
+  gap: 28px;
+}
+@media (max-width: 780px) { .footer-grid { grid-template-columns: 1fr; } }
+.site-footer h4 {
+  color: #fff;
+  font-size: 0.95rem;
+  margin-bottom: 12px;
+  padding-bottom: 6px;
+  border-bottom: 2px solid var(--teal);
+  display: inline-block;
+}
+.site-footer p { margin: 0 0 8px; line-height: 1.6; }
+.site-footer a { color: #cbd5e1; display: block; margin-bottom: 6px; }
+.site-footer a:hover { color: #7ce2d0; text-decoration: none; }
+.footer-logo {
+  height: 44px;
+  background: #fff;
+  border-radius: 6px;
+  padding: 3px 8px;
+  margin-bottom: 10px;
+}
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 14px 20px;
+  font-size: 0.8rem;
+  color: #94a3b8;
+}
+.footer-bottom-inner {
+  max-width: 1140px;
+  margin: 0 auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* --- Toast --- */
+.toast {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: var(--navy);
+  color: #fff;
+  padding: 11px 16px;
+  border-radius: 10px;
+  border-left: 4px solid var(--teal);
+  box-shadow: var(--shadow-lg);
+  font-size: 0.88rem;
+  font-weight: 500;
+  z-index: 100;
+  opacity: 0;
+  transform: translateY(12px);
+  pointer-events: none;
+  transition: opacity 0.2s, transform 0.2s;
+}
+.toast.show { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<div class="utility-bar">
+  <div class="utility-inner">
+    <div class="utility-left">
+      <a href="tel:+912261115444">022-61115444</a>
+      <span class="utility-sep">|</span>
+      <a href="mailto:admission@ternaengg.ac.in">admission@ternaengg.ac.in</a>
+      <span class="utility-sep">|</span>
+      <span>Nerul, Navi Mumbai</span>
+    </div>
+    <div class="utility-right">
+      <a href="https://ternaengg.ac.in/" target="_blank" rel="noopener">ternaengg.ac.in</a>
+      <span class="utility-sep">|</span>
+      <button type="button" class="theme-toggle" id="themeBtn" aria-label="Toggle color theme">Dark mode</button>
+    </div>
+  </div>
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <div class="brand">
+      <img src="tec-logo.webp" alt="Terna Engineering College Logo" class="brand-logo">
+      <div class="brand-text">
+        <h1>Terna Social Hub</h1>
+        <small>Terna Engineering College, Nerul · Interactive Demo</small>
+      </div>
+    </div>
+    <nav class="header-nav" id="headerNav" aria-label="Primary navigation"></nav>
+  </div>
+</header>
+
+<main id="app"></main>
+
+<section class="newsletter-strip" aria-label="Updates">
+  <div class="newsletter-inner">
+    <div>
+      <h3>Stay updated with latest information</h3>
+      <p>Terna Engineering College · Social Media Workflow &amp; Approval Hub</p>
+    </div>
+    <form class="newsletter-form" id="subForm">
+      <input type="email" id="subEmail" placeholder="Enter your email address" aria-label="Email address for updates">
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-grid">
+    <div>
+      <img src="tec-logo.webp" alt="Terna Engineering College" class="footer-logo">
+      <p>Plot No. 12, Sector-22, Opp. Nerul Railway Station, Phase-II, Nerul (W), Navi Mumbai, Mumbai, 400706.</p>
+      <p>Social Hub Demo: Client submits event content → College team enhances with AI → Client approves &amp; publishes.</p>
+    </div>
+    <div>
+      <h4>Contact Us</h4>
+      <p><strong>Ph:</strong> 022-61115444 (30 lines)</p>
+      <p><strong>Fax:</strong> 022-61115400</p>
+      <p><strong>Principal:</strong> <a href="mailto:principal@ternaengg.ac.in" style="display:inline">principal@ternaengg.ac.in</a></p>
+      <p><strong>Admission:</strong> <a href="mailto:admission@ternaengg.ac.in" style="display:inline">admission@ternaengg.ac.in</a></p>
+    </div>
+    <div>
+      <h4>Useful Links</h4>
+      <a href="https://ternaengg.ac.in/" target="_blank" rel="noopener">Official Website</a>
+      <a href="https://ternaengg.ac.in/about/" target="_blank" rel="noopener">About TEC</a>
+      <a href="https://ternaengg.ac.in/pictures/" target="_blank" rel="noopener">Gallery</a>
+      <a href="https://alumni.ternaengg.ac.in/" target="_blank" rel="noopener">Alumni Portal</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-bottom-inner">
+      <span>© 2026 Terna Engineering College. All Rights Reserved.</span>
+      <span>Frontend Demo · Simulated AI &amp; Publishing (No Backend Connected)</span>
+    </div>
+  </div>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  var ACCTS = [
+    ["Instagram", "#c13584", "IG", "https://instagram.com/your-handle"],
+    ["Facebook", "#1877f2", "f", "https://facebook.com/your-page"],
+    ["LinkedIn", "#0a66c2", "in", "https://linkedin.com/in/your-profile"],
+    ["YouTube", "#e00000", "▶", "https://youtube.com/@your-channel"],
+    ["X", "#111111", "X", "https://x.com/your-handle"],
+    ["Website", "#278575", "W", "https://ternaengg.ac.in/"]
+  ];
+
+  var STAGES = ["Sent", "Enhanced", "Your approval", "Published"];
+
+  function initialItems() {
+    return [
+      {
+        id: 1,
+        title: "Annual Tech Fest – Resonance",
+        desc: "students showcased robotics and AI projects today",
+        media: null,
+        mediaType: null,
+        to: [{ n: "Instagram", u: ACCTS[0][3] }, { n: "LinkedIn", u: ACCTS[2][3] }],
+        st: "Sent",
+        cap: null,
+        ai: false,
+        cm: null
+      },
+      {
+        id: 2,
+        title: "Guest lecture on cloud careers",
+        desc: "an industry speaker talked about careers in cloud computing",
+        media: null,
+        mediaType: null,
+        to: [{ n: "Facebook", u: ACCTS[1][3] }, { n: "X", u: ACCTS[4][3] }],
+        st: "Awaiting approval",
+        cap: "An industry speaker shared practical advice on careers in cloud computing. Thank you for inspiring our students! #Terna #CloudComputing #CampusLife",
+        ai: true,
+        cm: null
+      }
+    ];
+  }
+
+  var S = {
+    user: null,
+    step: "pw",
+    otp: null,
+    email: "",
+    role: "Client",
+    view: "",
+    ask: null,
+    filter: "all",
+    search: "",
+    media: null,
+    mediaType: null,
+    items: initialItems()
+  };
+
+  var app = document.getElementById("app");
+  var headerNav = document.getElementById("headerNav");
+  var toastEl = document.getElementById("toast");
+  var toastTimer = null;
+
+  function toast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove("show"); }, 2800);
+  }
+
+  // Theme toggle
+  var themeBtn = document.getElementById("themeBtn");
+  themeBtn.onclick = function () {
+    var dark = document.documentElement.getAttribute("data-theme") === "dark";
+    document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+    themeBtn.textContent = dark ? "Dark mode" : "Light mode";
+  };
+
+  // Newsletter demo form
+  document.getElementById("subForm").onsubmit = function (e) {
+    e.preventDefault();
+    var em = document.getElementById("subEmail").value.trim();
+    if (!em) { toast("Enter an email address to subscribe."); return; }
+    document.getElementById("subEmail").value = "";
+    toast("Subscribed " + em + " (demo only).");
+  };
+
+  function esc(s) {
+    return String(s).replace(/[&<>"]/g, function (c) {
+      return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+    });
+  }
+
+  function stage(it) {
+    return { "Sent": 0, "Changes requested": 0, "Enhanced": 1, "Awaiting approval": 2, "Published": 3 }[it.st];
+  }
+
+  function acctColor(name) {
+    var a = ACCTS.filter(function (x) { return x[0] === name; })[0] || ACCTS[5];
+    return a;
+  }
+
+  function plIcon(name) {
+    var a = acctColor(name);
+    return '<span class="pl" style="background:' + a[1] + '" title="' + esc(name) + '">' + a[2] + '</span>';
+  }
+
+  function login() {
+    headerNav.innerHTML = '<span class="meta">Sign in to access the portal</span>';
+    if (S.step === "pw") {
+      app.innerHTML =
+        '<section class="panel login-wrap">' +
+          '<div class="step-pills">' +
+            '<span class="step-pill active">1. Account &amp; Role</span>' +
+            '<span class="step-pill">2. Email OTP</span>' +
+          '</div>' +
+          '<h2>Sign in to Terna Social Hub</h2>' +
+          '<p class="meta" style="margin:4px 0 10px">Demo mode: enter any email and password to continue.</p>' +
+          '<label for="em">Email address</label>' +
+          '<input type="email" id="em" autocomplete="username" placeholder="name@example.com" value="' + esc(S.email) + '">' +
+          '<label for="pw">Password</label>' +
+          '<input type="password" id="pw" autocomplete="current-password" placeholder="Enter any password">' +
+          '<label for="rl">Sign in as</label>' +
+          '<select id="rl">' +
+            '<option value="Client"' + (S.role === "Client" ? " selected" : "") + '>Client (handler and approver)</option>' +
+            '<option value="Team"' + (S.role === "Team" ? " selected" : "") + '>College team (enhancer)</option>' +
+          '</select>' +
+          '<div class="actions">' +
+            '<button id="go" style="width:100%">Send 6-digit OTP to email</button>' +
+          '</div>' +
+          '<p id="err" class="meta" style="color:var(--bad);margin-top:8px" role="alert"></p>' +
+        '</section>';
+
+      function submitPw() {
+        var e = document.getElementById("em").value.trim();
+        var p = document.getElementById("pw").value;
+        if (!e || !p) {
+          document.getElementById("err").textContent = "Please enter both your email and password.";
+          return;
+        }
+        S.email = e;
+        S.role = document.getElementById("rl").value;
+        S.otp = String(Math.floor(100000 + Math.random() * 900000));
+        S.step = "otp";
+        toast("6-digit OTP generated for " + e);
+        login();
+      }
+      document.getElementById("go").onclick = submitPw;
+      document.getElementById("pw").onkeydown = function (ev) { if (ev.key === "Enter") submitPw(); };
+    } else {
+      app.innerHTML =
+        '<section class="panel login-wrap">' +
+          '<div class="step-pills">' +
+            '<span class="step-pill">1. Account &amp; Role</span>' +
+            '<span class="step-pill active">2. Email OTP</span>' +
+          '</div>' +
+          '<h2>Verify 6-digit OTP</h2>' +
+          '<p class="meta">We sent a verification code to <b>' + esc(S.email) + '</b>.</p>' +
+          '<div class="note">' +
+            '<span class="note-label">Demo OTP Code</span>' +
+            'Your code is <b style="font-size:1.1rem;letter-spacing:2px">' + S.otp + '</b> (in production, this arrives by email).' +
+            '<div style="margin-top:6px"><button type="button" class="alt sm" id="fillOtp">Fill code</button></div>' +
+          '</div>' +
+          '<label for="ot">Enter 6-digit OTP</label>' +
+          '<input type="text" id="ot" inputmode="numeric" maxlength="6" placeholder="000000">' +
+          '<div class="actions">' +
+            '<button id="vf">Verify and sign in</button>' +
+            '<button type="button" class="alt" id="rs">Resend code</button>' +
+            '<button type="button" class="alt" id="bk">Back</button>' +
+          '</div>' +
+          '<p id="err" class="meta" style="color:var(--bad);margin-top:8px" role="alert"></p>' +
+        '</section>';
+
+      function verifyOtp() {
+        if (document.getElementById("ot").value.trim() === S.otp) {
+          S.user = S.email;
+          S.view = S.role === "Team" ? "queue" : "mine";
+          S.filter = "all";
+          S.search = "";
+          toast("Signed in as " + (S.role === "Team" ? "College Team" : "Client"));
+          home();
+        } else {
+          document.getElementById("err").textContent = "That code is incorrect. Check the demo code above and try again.";
+        }
+      }
+      document.getElementById("fillOtp").onclick = function () {
+        document.getElementById("ot").value = S.otp;
+        document.getElementById("ot").focus();
+      };
+      document.getElementById("vf").onclick = verifyOtp;
+      document.getElementById("ot").onkeydown = function (ev) { if (ev.key === "Enter") verifyOtp(); };
+      document.getElementById("rs").onclick = function () {
+        S.otp = String(Math.floor(100000 + Math.random() * 900000));
+        toast("New OTP generated.");
+        login();
+      };
+      document.getElementById("bk").onclick = function () { S.step = "pw"; login(); };
+    }
+  }
+
+  function home() {
+    var team = S.role === "Team";
+    var counts = {
+      queue: S.items.filter(function (i) { return i.st === "Sent" || i.st === "Changes requested" || i.st === "Enhanced"; }).length,
+      wait: S.items.filter(function (i) { return i.st === "Awaiting approval"; }).length,
+      mine: S.items.filter(function (i) { return i.st !== "Published"; }).length,
+      done: S.items.filter(function (i) { return i.st === "Published"; }).length
+    };
+
+    var tabs = team
+      ? [["queue", "Enhancement queue", counts.queue], ["done", "Published", counts.done]]
+      : [["mine", "My posts", counts.mine], ["new", "Send content", null], ["done", "Published", counts.done]];
+
+    headerNav.innerHTML =
+      tabs.map(function (t) {
+        return '<button type="button" class="nav-tab" data-v="' + t[0] + '"' + (S.view === t[0] ? ' aria-current="page"' : '') + '>' +
+          t[1] + (t[2] !== null ? ' <span class="badge-count">' + t[2] + '</span>' : '') +
+        '</button>';
+      }).join("") +
+      '<div class="user-pill">' +
+        '<span class="user-role">' + (team ? "Team" : "Client") + '</span>' +
+        '<span>' + esc(S.user) + '</span>' +
+        '<button type="button" class="btn-signout" id="out">Sign out</button>' +
+      '</div>';
+
+    headerNav.querySelectorAll("[data-v]").forEach(function (b) {
+      b.onclick = function () {
+        S.view = b.getAttribute("data-v");
+        S.ask = null;
+        S.filter = "all";
+        home();
+      };
+    });
+    document.getElementById("out").onclick = function () {
+      S.user = null;
+      S.step = "pw";
+      toast("Signed out.");
+      login();
+    };
+
+    var heroTitle = team ? "College Team Enhancement Queue" : "Client Content & Approval Portal";
+    var heroSub = team
+      ? (counts.queue ? counts.queue + " post(s) ready for AI enhancement or review." : "All caught up! No posts waiting in the queue.")
+      : (counts.wait ? counts.wait + " post(s) waiting for your final approval to publish." : "Send event content to the Terna team or track your posts.");
+
+    app.innerHTML =
+      '<div class="hero-banner">' +
+        '<div><h2>' + heroTitle + '</h2><p>' + heroSub + '</p></div>' +
+        '<div class="hero-stats">' +
+          '<div class="stat-box"><strong>' + (team ? counts.queue : counts.wait) + '</strong><span>' + (team ? "In Queue" : "To Approve") + '</span></div>' +
+          '<div class="stat-box"><strong>' + counts.done + '</strong><span>Published</span></div>' +
+        '</div>' +
+      '</div>' +
+      '<div id="v"></div>';
+
+    ({ mine: vMine, "new": vNew, queue: vQueue, done: vDone })[S.view]();
+  }
+
+  function vNew() {
+    var v = document.getElementById("v");
+    v.innerHTML =
+      '<div class="grid">' +
+        '<section class="panel">' +
+          '<h2>Send content to the college team</h2>' +
+          '<p class="meta">Upload your event details and media. The Terna team will enhance it with AI and send it back for your approval.</p>' +
+          '<label for="t">Event title</label>' +
+          '<input type="text" id="t" placeholder="e.g., Annual Tech Fest – Resonance">' +
+          '<label for="d">Description / key details</label>' +
+          '<textarea id="d" placeholder="Describe what happened, key guests, date, or message you want highlighted..."></textarea>' +
+          '<label>Photo or Video (optional)</label>' +
+          '<div class="dropzone" id="dz">' +
+            '<input type="file" id="f" accept="image/*,video/*">' +
+            '<div><strong>Click to upload</strong> or drag and drop an image or video here</div>' +
+            '<div class="meta">Supports JPG, PNG, WebP, MP4 (processed locally in browser demo)</div>' +
+          '</div>' +
+          '<div id="pv"></div>' +
+          '<div class="actions">' +
+            '<button id="sv">Send to college team</button>' +
+            '<button type="button" class="alt" id="cl">Clear form</button>' +
+          '</div>' +
+          '<p id="m" class="meta" style="color:var(--bad);margin-top:8px" role="status"></p>' +
+        '</section>' +
+        '<section class="panel">' +
+          '<div class="acct-header">' +
+            '<h2 style="margin:0">Post to accounts</h2>' +
+            '<button type="button" class="alt sm" id="togAll">Uncheck all</button>' +
+          '</div>' +
+          '<p class="meta" style="margin-top:0">Select which connected accounts will receive this post after your approval.</p>' +
+          ACCTS.map(function (a, i) {
+            return '<div class="acct">' + plIcon(a[0]) +
+              '<label for="a' + i + '"><input type="checkbox" id="a' + i + '" checked> ' + a[0] + '</label>' +
+              '<span></span>' +
+              '<input type="text" id="u' + i + '" value="' + a[3] + '" aria-label="' + a[0] + ' link">' +
+            '</div>';
+          }).join("") +
+        '</section>' +
+      '</div>';
+
+    S.media = null;
+    S.mediaType = null;
+
+    function handleFile(file) {
+      if (!file) return;
+      var pv = document.getElementById("pv");
+      if (file.type.indexOf("video/") === 0) {
+        S.mediaType = "video";
+        S.media = URL.createObjectURL(file);
+        pv.innerHTML = '<div class="preview-box"><video controls src="' + S.media + '"></video><button type="button" class="alt sm" id="rmMedia">Remove</button></div>';
+      } else {
+        var r = new FileReader();
+        r.onload = function () {
+          S.mediaType = "image";
+          S.media = r.result;
+          pv.innerHTML = '<div class="preview-box"><img alt="Upload preview" src="' + r.result + '"><button type="button" class="alt sm" id="rmMedia">Remove</button></div>';
+          document.getElementById("rmMedia").onclick = clearMedia;
+        };
+        r.readAsDataURL(file);
+        return;
+      }
+      document.getElementById("rmMedia").onclick = clearMedia;
+    }
+
+    function clearMedia() {
+      S.media = null;
+      S.mediaType = null;
+      document.getElementById("f").value = "";
+      document.getElementById("pv").innerHTML = "";
+    }
+
+    var dz = document.getElementById("dz");
+    var fi = document.getElementById("f");
+    dz.onclick = function () { fi.click(); };
+    fi.onchange = function (e) { handleFile(e.target.files[0]); };
+    dz.ondragover = function (e) { e.preventDefault(); dz.classList.add("drag"); };
+    dz.ondragleave = function () { dz.classList.remove("drag"); };
+    dz.ondrop = function (e) {
+      e.preventDefault();
+      dz.classList.remove("drag");
+      if (e.dataTransfer.files[0]) handleFile(e.dataTransfer.files[0]);
+    };
+
+    document.getElementById("togAll").onclick = function () {
+      var boxes = ACCTS.map(function (_, i) { return document.getElementById("a" + i); });
+      var anyChecked = boxes.some(function (b) { return b.checked; });
+      boxes.forEach(function (b) { b.checked = !anyChecked; });
+      this.textContent = anyChecked ? "Check all" : "Uncheck all";
+    };
+
+    document.getElementById("cl").onclick = function () {
+      document.getElementById("t").value = "";
+      document.getElementById("d").value = "";
+      clearMedia();
+      document.getElementById("m").textContent = "";
+    };
+
+    document.getElementById("sv").onclick = function () {
+      var t = document.getElementById("t").value.trim();
+      var d = document.getElementById("d").value.trim();
+      var m = document.getElementById("m");
+      if (!t || !d) { m.textContent = "Please add both an event title and a description."; return; }
+      var to = [];
+      ACCTS.forEach(function (a, i) {
+        if (document.getElementById("a" + i).checked) {
+          to.push({ n: a[0], u: document.getElementById("u" + i).value.trim() || a[3] });
+        }
+      });
+      if (!to.length) { m.textContent = "Please select at least one social account."; return; }
+      S.items.unshift({
+        id: Date.now(),
+        title: t,
+        desc: d,
+        media: S.media,
+        mediaType: S.mediaType,
+        to: to,
+        st: "Sent",
+        cap: null,
+        ai: false,
+        cm: null
+      });
+      S.view = "mine";
+      toast("Content sent to the college team.");
+      home();
+    };
+  }
+
+  function enhance(it) {
+    var d = it.desc.replace(/\s+/g, " ").trim();
+    if (!/[.!?]$/.test(d)) d += ".";
+    it.cap = d.charAt(0).toUpperCase() + d.slice(1) + " Join us and share the moment! #Terna #TernaEngineering #CampusLife";
+    it.ai = true;
+    it.st = "Enhanced";
+  }
+
+  function card(it, mode) {
+    var s = stage(it);
+    var cls = it.st === "Published" ? "c-ok" : it.st === "Changes requested" ? "c-bad" : it.st === "Awaiting approval" ? "c-wait" : "c-teal";
+    var label = it.st;
+    if (mode === "client" && (it.st === "Sent" || it.st === "Enhanced" || it.st === "Changes requested")) {
+      label = "With college team";
+      cls = "c-teal";
+    }
+
+    var mediaHtml = "";
+    if (it.media) {
+      if (it.mediaType === "video") {
+        mediaHtml = '<div class="imgs"><figure><video controls src="' + it.media + '"></video><figcaption>Original video</figcaption></figure>' +
+          (it.ai ? '<figure><video controls src="' + it.media + '" style="filter:contrast(1.10) saturate(1.20) brightness(1.04)"></video><figcaption>AI enhanced (demo filter)</figcaption></figure>' : '') +
+          '</div>';
+      } else {
+        mediaHtml = '<div class="imgs"><figure><img alt="Original" src="' + it.media + '"><figcaption>Original</figcaption></figure>' +
+          (it.ai ? '<figure><img alt="Enhanced" src="' + it.media + '" style="filter:contrast(1.12) saturate(1.25) brightness(1.06)"><figcaption>AI enhanced</figcaption></figure>' : '') +
+          '</div>';
+      }
+    }
+
+    var bodyHtml = "";
+    if (it.ai && mode !== "done") {
+      if (mode === "team") {
+        bodyHtml =
+          '<div class="compare-grid">' +
+            '<div class="note"><span class="note-label">Client Original</span>' + esc(it.desc) + '</div>' +
+            '<div class="note"><span class="note-label">AI Enhanced Caption (editable)</span>' +
+              '<textarea class="edit-cap" data-cap="' + it.id + '" style="min-height:76px;margin-top:4px">' + esc(it.cap) + '</textarea>' +
+            '</div>' +
+          '</div>';
+      } else {
+        bodyHtml =
+          '<div class="compare-grid">' +
+            '<div class="note"><span class="note-label">Your Original</span>' + esc(it.desc) + '</div>' +
+            '<div class="note"><span class="note-label">AI Enhanced by Team</span>' + esc(it.cap) + '</div>' +
+          '</div>';
+      }
+    } else {
+      bodyHtml = '<div class="note"><span class="note-label">' + (it.ai ? 'Published Caption' : 'Description') + '</span>' + esc(it.ai ? it.cap : it.desc) + '</div>';
+    }
+
+    var feedbackHtml = (it.cm && it.st === "Changes requested")
+      ? '<div class="note warn"><span class="note-label">Client Change Request</span>' + esc(it.cm) + '</div>'
+      : '';
+
+    var btns = "";
+    if (mode === "team") {
+      if (it.st === "Sent" || it.st === "Changes requested" || it.st === "Enhanced") {
+        btns += '<button type="button" class="alt" data-a="ai" data-id="' + it.id + '">' + (it.ai ? "Re-run AI enhance" : "Enhance with AI") + '</button>';
+      }
+      if (it.st === "Enhanced") {
+        btns += '<button type="button" data-a="send" data-id="' + it.id + '">Send to client for approval</button>';
+      }
+    }
+    if (mode === "client" && it.st === "Awaiting approval") {
+      if (S.ask === it.id) {
+        btns =
+          '<div style="width:100%">' +
+            '<textarea id="cm" placeholder="Tell the college team what should be changed..." aria-label="Change request"></textarea>' +
+            '<div class="actions">' +
+              '<button type="button" class="bad" data-a="no" data-id="' + it.id + '">Send change request</button>' +
+              '<button type="button" class="alt" data-a="cancel">Cancel</button>' +
+            '</div>' +
+          '</div>';
+      } else {
+        btns =
+          '<button type="button" class="ok" data-a="ok" data-id="' + it.id + '">Approve and publish</button>' +
+          '<button type="button" class="alt" data-a="ask" data-id="' + it.id + '">Request changes</button>';
+      }
+    }
+
+    var plats = '<div class="plat-badges">' +
+      it.to.map(function (t) {
+        var ac = acctColor(t.n);
+        return '<span class="plat-pill"><span class="plat-dot" style="background:' + ac[1] + '"></span>' + esc(t.n) + '</span>';
+      }).join("") +
+      (it.ai ? '<span class="meta">· AI enhancement simulated in demo</span>' : '') +
+      '</div>';
+
+    var linksDone = mode === "done"
+      ? '<div class="meta" style="margin-top:8px">' + it.to.map(function (t) { return esc(t.n) + ' → <a href="' + esc(t.u) + '" target="_blank" rel="noopener">' + esc(t.u) + '</a>'; }).join('<br>') + '</div>'
+      : '';
+
+    return '<article class="item">' +
+      '<div class="item-head">' +
+        '<div class="item-title">' + esc(it.title) + '</div>' +
+        '<span class="chip ' + cls + '">' + esc(label) + '</span>' +
+      '</div>' +
+      '<div class="track">' + STAGES.map(function (_, i) { return '<span class="' + (i <= s ? 'on' : '') + '"></span>'; }).join("") + '</div>' +
+      '<div class="tlab">' + STAGES.map(function (x) { return '<span>' + x + '</span>'; }).join("") + '</div>' +
+      mediaHtml + bodyHtml + feedbackHtml + plats + linksDone +
+      (btns ? '<div class="actions">' + btns + '</div>' : '') +
+    '</article>';
+  }
+
+  function renderList(el, fn, mode, emptyMsg) {
+    var q = S.search.trim().toLowerCase();
+    var l = S.items.filter(fn).filter(function (i) {
+      if (!q) return true;
+      return i.title.toLowerCase().indexOf(q) !== -1 || i.desc.toLowerCase().indexOf(q) !== -1;
+    });
+    el.innerHTML = l.length ? l.map(function (i) { return card(i, mode); }).join("") : '<div class="empty">' + emptyMsg + '</div>';
+
+    el.querySelectorAll("[data-cap]").forEach(function (ta) {
+      ta.oninput = function () {
+        var it = S.items.filter(function (x) { return String(x.id) === ta.getAttribute("data-cap"); })[0];
+        if (it) it.cap = ta.value;
+      };
+    });
+
+    el.querySelectorAll("[data-a]").forEach(function (b) {
+      b.onclick = function () {
+        var a = b.getAttribute("data-a");
+        var it = S.items.filter(function (x) { return String(x.id) === b.getAttribute("data-id"); })[0];
+        if (a === "cancel") { S.ask = null; }
+        if (a === "ai") { enhance(it); toast("AI enhancement applied (demo)."); }
+        if (a === "send") { it.st = "Awaiting approval"; toast("Sent to client for approval."); }
+        if (a === "ok") { it.st = "Published"; toast("Approved and published (demo)."); }
+        if (a === "ask") { S.ask = it.id; }
+        if (a === "no") {
+          it.cm = (document.getElementById("cm").value || "").trim() || "Please revise.";
+          it.st = "Changes requested";
+          it.ai = false;
+          it.cap = null;
+          S.ask = null;
+          toast("Change request sent back to the team.");
+        }
+        home();
+      };
+    });
+  }
+
+  function renderToolbar(container, filters, onUpdate) {
+    container.innerHTML =
+      '<div class="toolbar">' +
+        '<div class="filter-pills">' +
+          filters.map(function (f) {
+            return '<button type="button" class="filter-pill' + (S.filter === f[0] ? ' on' : '') + '" data-f="' + f[0] + '">' + f[1] + '</button>';
+          }).join("") +
+        '</div>' +
+        '<input type="text" class="search-input" id="qInput" placeholder="Search posts..." value="' + esc(S.search) + '" aria-label="Search posts">' +
+      '</div>';
+
+    container.querySelectorAll("[data-f]").forEach(function (btn) {
+      btn.onclick = function () { S.filter = btn.getAttribute("data-f"); onUpdate(); };
+    });
+    var qInput = document.getElementById("qInput");
+    qInput.oninput = function () { S.search = qInput.value; onUpdate(); };
+  }
+
+  function vMine() {
+    var v = document.getElementById("v");
+    v.innerHTML = '<section class="panel"><div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:12px"><h2 style="margin:0">My posts</h2><button type="button" class="sm" id="quickNew">+ Send content</button></div><div id="tb"></div><div id="l"></div></section>';
+    document.getElementById("quickNew").onclick = function () { S.view = "new"; home(); };
+    function draw() {
+      renderToolbar(document.getElementById("tb"), [["all", "All active"], ["wait", "Awaiting approval"], ["team", "With team"]], draw);
+      renderList(document.getElementById("l"), function (i) {
+        if (i.st === "Published") return false;
+        if (S.filter === "wait") return i.st === "Awaiting approval";
+        if (S.filter === "team") return i.st !== "Awaiting approval";
+        return true;
+      }, "client", "Nothing in progress. Use “Send content” to start.");
+    }
+    draw();
+  }
+
+  function vQueue() {
+    var v = document.getElementById("v");
+    v.innerHTML = '<section class="panel"><h2>Waiting for enhancement</h2><div id="tb"></div><div id="l"></div></section>';
+    function draw() {
+      renderToolbar(document.getElementById("tb"), [["all", "All queue"], ["sent", "New / Changes requested"], ["enh", "Ready to send"]], draw);
+      renderList(document.getElementById("l"), function (i) {
+        var inQ = i.st === "Sent" || i.st === "Changes requested" || i.st === "Enhanced";
+        if (!inQ) return false;
+        if (S.filter === "sent") return i.st === "Sent" || i.st === "Changes requested";
+        if (S.filter === "enh") return i.st === "Enhanced";
+        return true;
+      }, "team", "The enhancement queue is empty.");
+    }
+    draw();
+  }
+
+  function vDone() {
+    var v = document.getElementById("v");
+    v.innerHTML = '<section class="panel"><h2>Published posts</h2><p class="meta" style="margin-top:0">Demo only: nothing is posted to external APIs. The production system publishes via each platform’s OAuth API.</p><div id="l"></div></section>';
+    renderList(document.getElementById("l"), function (i) { return i.st === "Published"; }, "done", "Nothing published yet.");
+  }
+
+  login();
+})();
+</script>
+</body>
+</html>
