@@ -849,14 +849,34 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
 
   var STAGES = ["Sent", "Enhanced", "Your approval", "Published"];
 
+  function demoPhoto(label, sub, bg1, bg2) {
+    var svg =
+      '<svg xmlns="http://www.w3.org/2000/svg" width="520" height="340" viewBox="0 0 520 340">' +
+        '<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">' +
+          '<stop offset="0%" stop-color="' + bg1 + '"/><stop offset="100%" stop-color="' + bg2 + '"/>' +
+        '</linearGradient></defs>' +
+        '<rect width="520" height="340" fill="url(#g)"/>' +
+        '<circle cx="430" cy="70" r="80" fill="rgba(255,255,255,0.10)"/>' +
+        '<circle cx="90" cy="270" r="65" fill="rgba(235,125,36,0.22)"/>' +
+        '<rect x="36" y="42" width="150" height="28" rx="14" fill="rgba(255,255,255,0.18)"/>' +
+        '<text x="52" y="61" fill="#ffffff" font-family="Arial,sans-serif" font-size="13" font-weight="700">TERNA CAMPUS</text>' +
+        '<text x="36" y="165" fill="#ffffff" font-family="Arial,sans-serif" font-size="28" font-weight="700">' + label + '</text>' +
+        '<text x="36" y="200" fill="rgba(255,255,255,0.88)" font-family="Arial,sans-serif" font-size="16">' + sub + '</text>' +
+        '<rect x="36" y="245" width="120" height="44" rx="8" fill="rgba(255,255,255,0.16)"/>' +
+        '<rect x="172" y="245" width="120" height="44" rx="8" fill="rgba(255,255,255,0.16)"/>' +
+        '<rect x="308" y="245" width="120" height="44" rx="8" fill="rgba(255,255,255,0.16)"/>' +
+      '</svg>';
+    return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+  }
+
   function initialItems() {
     return [
       {
         id: 1,
         title: "Annual Tech Fest – Resonance",
         desc: "students showcased robotics and AI projects today",
-        media: null,
-        mediaType: null,
+        media: demoPhoto("Resonance Tech Fest", "Robotics &amp; AI Project Expo · Nerul", "#051145", "#278575"),
+        mediaType: "image",
         to: [{ n: "Instagram", u: ACCTS[0][3] }, { n: "LinkedIn", u: ACCTS[2][3] }],
         st: "Sent",
         cap: null,
@@ -867,8 +887,8 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
         id: 2,
         title: "Guest lecture on cloud careers",
         desc: "an industry speaker talked about careers in cloud computing",
-        media: null,
-        mediaType: null,
+        media: demoPhoto("Cloud Careers Talk", "Industry Expert Session · Auditorium", "#1b3a8a", "#eb7d24"),
+        mediaType: "image",
         to: [{ n: "Facebook", u: ACCTS[1][3] }, { n: "X", u: ACCTS[4][3] }],
         st: "Awaiting approval",
         cap: "An industry speaker shared practical advice on careers in cloud computing. Thank you for inspiring our students! #Terna #CloudComputing #CampusLife",
@@ -1299,12 +1319,12 @@ button.sm { padding: 6px 12px; font-size: 0.82rem; }
     var mediaHtml = "";
     if (it.media) {
       if (it.mediaType === "video") {
-        mediaHtml = '<div class="imgs"><figure><video controls src="' + it.media + '"></video><figcaption>Original video</figcaption></figure>' +
-          (it.ai ? '<figure><video controls src="' + it.media + '" style="filter:contrast(1.10) saturate(1.20) brightness(1.04)"></video><figcaption>AI enhanced (demo filter)</figcaption></figure>' : '') +
+        mediaHtml = '<div class="imgs"><figure><video controls src="' + it.media + '"></video><figcaption>Before (Original video)</figcaption></figure>' +
+          (it.ai ? '<figure><video controls src="' + it.media + '" style="filter:contrast(1.16) saturate(1.30) brightness(1.06)"></video><figcaption>After (AI enhanced)</figcaption></figure>' : '') +
           '</div>';
       } else {
-        mediaHtml = '<div class="imgs"><figure><img alt="Original" src="' + it.media + '"><figcaption>Original</figcaption></figure>' +
-          (it.ai ? '<figure><img alt="Enhanced" src="' + it.media + '" style="filter:contrast(1.12) saturate(1.25) brightness(1.06)"><figcaption>AI enhanced</figcaption></figure>' : '') +
+        mediaHtml = '<div class="imgs"><figure><img alt="Before (Original)" src="' + it.media + '" style="filter:brightness(0.88) contrast(0.90) saturate(0.75)"><figcaption>Before (Original)</figcaption></figure>' +
+          (it.ai ? '<figure><img alt="After (AI enhanced)" src="' + it.media + '" style="filter:contrast(1.18) saturate(1.38) brightness(1.08);border:2px solid var(--teal)"><figcaption style="color:var(--teal)">After (AI enhanced)</figcaption></figure>' : '') +
           '</div>';
       }
     }
